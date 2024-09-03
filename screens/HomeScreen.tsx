@@ -3,13 +3,22 @@ import {StatusBar} from 'expo-status-bar';
 import {Button, StyleSheet, Text, TouchableOpacity, View} from 'react-native';
 import { updateCount } from '../store/feature/counter/counterSlice';
 import { useDispatch, useSelector } from 'react-redux';
+import { useNavigation } from '@react-navigation/native';
 
 export default function HomeScreen() {
   const dispatch = useDispatch();
   const count = useSelector(state => state.counter.count);
+  const navigation = useNavigation();
+
+  const goSecondScreen = () => {
+    navigation.navigate('SecondScreen');
+  }
 
   return (
     <View style={styles.container}>
+      <TouchableOpacity style={styles.navItem} onPress={() => goSecondScreen()}>
+        <Text style={{  }}>Second screen</Text>
+      </TouchableOpacity>
       <TouchableOpacity style={styles.buttonUp} onPress={() => dispatch(updateCount(count+ 1))}>
         <Text style={{ color: '#fff' }}>Up</Text>
       </TouchableOpacity>
@@ -27,7 +36,6 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: '#fff',
     alignItems: 'center',
-    justifyContent: 'center',
     margin: 15,
   },
   buttonUp: {
@@ -43,5 +51,13 @@ const styles = StyleSheet.create({
     paddingHorizontal: 100,
     borderRadius: 50,
     margin: 15,
+  },
+  navItem: {
+    borderBottomWidth: 1,
+    borderColor: '#20232a',
+    paddingVertical: 15,
+    paddingHorizontal: 20,
+    marginBottom: 70,
+    marginTop: 15,
   },
 });
