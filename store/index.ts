@@ -1,10 +1,14 @@
 import { configureStore } from '@reduxjs/toolkit'
 import counterReducer from './feature/counter/counterSlice'
+import { productsApi } from './feature/apiSlice'
 
 export const store = configureStore({
   reducer: {
-    counter: counterReducer
+    counter: counterReducer,
+    [productsApi.reducerPath]: productsApi.reducer,
   },
+  middleware: (getDefaultMiddleware) =>
+    getDefaultMiddleware().concat(productsApi.middleware),
 })
 
 // Infer the `RootState` and `AppDispatch` types from the store itself

@@ -16,9 +16,14 @@ export default function HomeScreen() {
 
   return (
     <View style={styles.container}>
-      <TouchableOpacity style={styles.navItem} onPress={() => goSecondScreen()}>
-        <Text style={{  }}>Second screen</Text>
-      </TouchableOpacity>
+      <View style={styles.navContainer}>
+        <TouchableOpacity style={styles.navItem} onPress={() => goSecondScreen()}>
+          <Text style={{  }}>Second screen</Text>
+        </TouchableOpacity>
+        <TouchableOpacity style={styles.navItem} onPress={() => navigation.navigate('Products')}>
+          <Text style={{  }}>Products screen</Text>
+        </TouchableOpacity>
+      </View>
       <TouchableOpacity style={styles.buttonUp} onPress={() => dispatch(updateCount(count+ 1))}>
         <Text style={{ color: '#fff' }}>Up</Text>
       </TouchableOpacity>
@@ -34,6 +39,12 @@ export default function HomeScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
+    backgroundColor: '#fff',
+    alignItems: 'center',
+    margin: 15,
+  },
+  navContainer: {
+    flexDirection: 'row',
     backgroundColor: '#fff',
     alignItems: 'center',
     margin: 15,
