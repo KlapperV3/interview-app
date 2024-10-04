@@ -1,13 +1,23 @@
+// App.tsx
 import React from 'react';
+import { NavigationContainer } from '@react-navigation/native';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import { Provider } from 'react-redux';
+import { store } from './store';
 import HomeScreen from './screens/HomeScreen';
-import {Provider} from 'react-redux';
-import {store} from './store';
+import SecondScreen from './screens/SecondScreen';
 
-const App = () => {
+const Stack = createNativeStackNavigator();
+
+export default function App() {
   return (
     <Provider store={store}>
-      <HomeScreen />
+      <NavigationContainer>
+        <Stack.Navigator initialRouteName="Home">
+          <Stack.Screen name="Home" component={HomeScreen} />
+          <Stack.Screen name="Second" component={SecondScreen} />
+        </Stack.Navigator>
+      </NavigationContainer>
     </Provider>
   );
-};
-export default App;
+}
