@@ -1,13 +1,17 @@
+// outsource dependencies
 import React from 'react';
 import {StatusBar} from 'expo-status-bar';
-import {Button, StyleSheet, Text, View} from 'react-native';
+import {StyleSheet, Text, View} from 'react-native';
+
+// local dependencies
+import CustomButton from "../components/CustomButton";
 
 export default function HomeScreen() {
   return (
     <View style={styles.container}>
-      <Button title="UP" onPress={() => {}} />
+      <CustomButton title="UP" onPress={() => {}} />
       <Text>0</Text>
-      <Button title="DOWN" onPress={() => {}} />
+      <CustomButton title="DOWN" onPress={() => {}} />
       <StatusBar style="auto" />
     </View>
   );
