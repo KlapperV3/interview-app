@@ -10,7 +10,7 @@ export default function HomeScreen() {
   return (
     <View style={styles.container}>
       <CustomButton title="UP" onPress={() => {}} />
-      <Text>0</Text>
+      <Text style={styles.counter}>0</Text>
       <CustomButton title="DOWN" onPress={() => {}} />
       <StatusBar style="auto" />
     </View>
@@ -24,4 +24,13 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
+  counter: {
+    margin: 20,
+    padding: 10,
+    borderWidth: 2,
+    borderRadius: 10,
+    fontSize: 48,
+    fontWeight: 'bold',
+    textAlign: 'center',
+  }
 });
