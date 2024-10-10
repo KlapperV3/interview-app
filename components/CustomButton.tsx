@@ -23,6 +23,7 @@ const CustomButton: React.FC<CustomButtonProps> = ({ title, onPress }) => {
 
 const styles = StyleSheet.create({
     button: {
+        flex: 1,
         backgroundColor: '#3498db',
         padding: 10,
         borderRadius: 5,
@@ -34,4 +35,4 @@ const styles = StyleSheet.create({
     },
 });
 
-export default CustomButton;
+export default React.memo(CustomButton);
