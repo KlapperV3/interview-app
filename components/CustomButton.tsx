@@ -6,7 +6,7 @@
  */
 
 import React from 'react';
-import { TouchableOpacity, Text, StyleSheet, GestureResponderEvent } from 'react-native';
+import {TouchableOpacity, Text, StyleSheet, GestureResponderEvent} from 'react-native';
 
 interface CustomButtonProps {
     title: string;
@@ -15,7 +15,10 @@ interface CustomButtonProps {
 
 const CustomButton: React.FC<CustomButtonProps> = ({ title, onPress }) => {
     return (
-        <TouchableOpacity style={styles.button} onPress={onPress}>
+        <TouchableOpacity
+          onPress={onPress}
+          style={styles.button}
+        >
             <Text style={styles.buttonText}>{title}</Text>
         </TouchableOpacity>
     );
@@ -23,7 +26,8 @@ const CustomButton: React.FC<CustomButtonProps> = ({ title, onPress }) => {
 
 const styles = StyleSheet.create({
     button: {
-        flex: 1,
+        flexShrink: 1,
+        width: '100%',
         backgroundColor: '#3498db',
         padding: 10,
         borderRadius: 5,
