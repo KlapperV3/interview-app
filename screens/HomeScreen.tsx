@@ -7,8 +7,8 @@ import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 // local dependencies
 import { ROUTE } from '../constants';
 import { RootState } from '../store';
-import { RootStackParamList } from '../navigationTypes';
 import CustomButton from '../components/CustomButton';
+import { RootStackParamList } from '../navigationTypes';
 import { increment, decrement } from '../store/feature/counter/counterSlice';
 
 
@@ -21,7 +21,7 @@ export default function HomeScreen({ navigation }: HomeScreenProps) {
   const count = useSelector((state: RootState) => state.counter.value);
   const dispatch = useDispatch();
   const goToSecondScreen = useCallback(
-    () => navigation.navigate(ROUTE.SECOND_SCREEN),
+    () => navigation.navigate(ROUTE.PRODUCT_LIST),
     [navigation],
   );
   /*

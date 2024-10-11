@@ -1,3 +1,4 @@
+// outsource dependencies
 import { createSlice } from '@reduxjs/toolkit'
 
 export interface CounterState {

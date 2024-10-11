@@ -12,8 +12,9 @@ import {ROUTE} from './constants';
 import {RootStackParamList} from './navigationTypes';
 
 // screens
+import Product from "./screens/Product";
 import HomeScreen from './screens/HomeScreen';
-import SecondScreen from './screens/SecondScreen';
+import ProductList from './screens/ProductList';
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
 
@@ -23,9 +24,27 @@ const App = () => {
       <NavigationContainer>
         <StatusBar style="auto" />
         <SafeAreaView style={styles.safeAreaContainer}>
-          <Stack.Navigator initialRouteName={ROUTE.HOME}>
-            <Stack.Screen name={ROUTE.HOME} component={HomeScreen} />
-            <Stack.Screen name={ROUTE.SECOND_SCREEN} component={SecondScreen} />
+          <Stack.Navigator
+            initialRouteName={ROUTE.HOME}
+            screenOptions={{
+              headerTitleAlign: 'center',
+              headerBackTitleVisible: false,
+            }}>
+            <Stack.Screen
+              name={ROUTE.HOME}
+              component={HomeScreen}
+              options={{ title: 'Home' }}
+            />
+            <Stack.Screen
+              component={ProductList}
+              name={ROUTE.PRODUCT_LIST}
+              options={{ title: 'Product List' }}
+            />
+            <Stack.Screen
+              component={Product}
+              name={ROUTE.PRODUCT}
+              options={{ title: 'Product' }}
+            />
           </Stack.Navigator>
         </SafeAreaView>
       </NavigationContainer>

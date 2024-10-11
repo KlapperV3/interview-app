@@ -2,5 +2,6 @@ export const BASE_URL = 'https://fakestoreapi.com/'
 
 export const ROUTE = {
   HOME: 'Home',
-  SECOND_SCREEN: 'SecondScreen',
+  PRODUCT: 'Product',
+  PRODUCT_LIST: 'ProductList',
 } as const

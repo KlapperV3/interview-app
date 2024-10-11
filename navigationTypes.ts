@@ -2,5 +2,6 @@ import { ROUTE } from './constants';
 
 export type RootStackParamList = {
   [ROUTE.HOME]: undefined;
-  [ROUTE.SECOND_SCREEN]: undefined;
+  [ROUTE.PRODUCT]: {id: number};
+  [ROUTE.PRODUCT_LIST]: undefined;
 };
