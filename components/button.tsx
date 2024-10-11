@@ -11,7 +11,7 @@ export type ButtonProps = {
 
 const CustomButton: React.FC<ButtonProps> = ({ label, onPress, backgroundColor, textColor = 'white', disabled = false }) => {
   return (
-    <TouchableOpacity onPress={onPress}>
+    <TouchableOpacity onPress={onPress} disabled={disabled}>
       <View style={{...styles.buttonContainer, backgroundColor: disabled ? 'grey' : backgroundColor}}>
         <Text style={{...styles.buttonText, color: textColor}}>{label}</Text>
       </View>

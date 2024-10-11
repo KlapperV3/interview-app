@@ -1,17 +1,31 @@
-import { createSlice } from '@reduxjs/toolkit'
-import type { PayloadAction } from '@reduxjs/toolkit'
+import {createSlice} from '@reduxjs/toolkit';
+import type {PayloadAction} from '@reduxjs/toolkit';
+import {RootState} from '../..';
 
-export interface CounterState {}
+export interface CounterState {
+  value: number;
+}
 
-const initialState: CounterState = {}
+const initialState: CounterState = {
+  value: 0,
+};
 
 export const counterSlice = createSlice({
   name: 'counter',
   initialState,
-  reducers: {},
-})
+  reducers: {
+    increment: state => {
+      state.value += 1;
+    },
+    decrement: state => {
+      state.value -= 1;
+    },
+  },
+});
 
 // Action creators are generated for each case reducer function
-export const {} = counterSlice.actions
+export const {increment, decrement} = counterSlice.actions;
 
-export default counterSlice.reducer
+export const selectCounterValue = (state: RootState) => state.counter.value;
+
+export default counterSlice.reducer;
