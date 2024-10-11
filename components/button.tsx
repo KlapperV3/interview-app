@@ -1,5 +1,5 @@
 import React from 'react';
-import {Text, TouchableOpacity, View, StyleSheet} from 'react-native';
+import {Text, TouchableOpacity, StyleSheet} from 'react-native';
 
 export type ButtonProps = {
   label: string;
@@ -11,10 +11,8 @@ export type ButtonProps = {
 
 const CustomButton: React.FC<ButtonProps> = ({ label, onPress, backgroundColor, textColor = 'white', disabled = false }) => {
   return (
-    <TouchableOpacity onPress={onPress} disabled={disabled}>
-      <View style={{...styles.buttonContainer, backgroundColor: disabled ? 'grey' : backgroundColor}}>
-        <Text style={{...styles.buttonText, color: textColor}}>{label}</Text>
-      </View>
+    <TouchableOpacity  style={{...styles.buttonContainer, backgroundColor: disabled ? 'grey' : backgroundColor}} onPress={onPress} disabled={disabled}>
+      <Text style={{...styles.buttonText, color: textColor}}>{label}</Text>
     </TouchableOpacity>
   );
 }
@@ -22,11 +20,11 @@ const CustomButton: React.FC<ButtonProps> = ({ label, onPress, backgroundColor, 
 const styles = StyleSheet.create({
   buttonContainer: {
     display: 'flex',
-    width: 200,
     backgroundColor: 'bleu',
     paddingVertical: 8,
     paddingHorizontal: 24,
     borderRadius: 8,
+    alignSelf: 'stretch',
   },
   buttonText: {
     fontSize: 16,
