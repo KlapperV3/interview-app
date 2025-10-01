@@ -1,5 +1,5 @@
 /**
- * Defines the routes of the app, no params for now.
+ * Defines the routes of the app, no params/props passed to routes for now.
  */
 export type RootStackParamList = {
     Home : undefined;

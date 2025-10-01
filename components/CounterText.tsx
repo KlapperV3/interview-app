@@ -1,9 +1,9 @@
 import React from "react";
-import { StyleSheet, Text, ViewStyle } from "react-native";
+import { StyleSheet, Text, TextStyle, ViewStyle } from "react-native";
 
 type Props = {
     children : React.ReactNode,
-    style? : ViewStyle;
+    style? : TextStyle;
 };
 
 const CounterText = ({children, style} : Props) => (
