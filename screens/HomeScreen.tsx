@@ -1,13 +1,14 @@
 import React from 'react';
 import {StatusBar} from 'expo-status-bar';
-import {Button, StyleSheet, Text, View} from 'react-native';
+import {StyleSheet, View} from 'react-native';
+import { CounterButton, CounterText } from '../components';
 
 export default function HomeScreen() {
   return (
     <View style={styles.container}>
-      <Button title="UP" onPress={() => {}} />
-      <Text>0</Text>
-      <Button title="DOWN" onPress={() => {}} />
+      <CounterButton title="UP" onPress={() => {}} />
+      <CounterText>0</CounterText>
+      <CounterButton title="DOWN" onPress={() => {}} />
       <StatusBar style="auto" />
     </View>
   );
