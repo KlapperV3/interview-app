@@ -1,13 +1,15 @@
 import React from "react";
 import { StyleSheet, Text, TouchableOpacity, ViewStyle } from "react-native";
 
+
 type Props = {
     title : string;
     onPress : () => void;
     style? : ViewStyle;
 };
 
-const CustomButton = ({
+
+const CounterButton = ({
     title, onPress, style
 } : Props ) => (
     <TouchableOpacity style={[styles.button, style]} onPress={onPress}>
@@ -32,4 +34,4 @@ const styles = StyleSheet.create({
     }
 });
 
-export default CustomButton;
+export default CounterButton;
