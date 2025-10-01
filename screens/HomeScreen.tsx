@@ -1,19 +1,21 @@
 import React from 'react';
 import {StatusBar} from 'expo-status-bar';
-import {Button, StyleSheet, Text, View} from 'react-native';
+import { StyleSheet, Text, View} from 'react-native';
 import AppButton from '../components/AppButton';
+import {useAppSelector, useAppDispatch} from '../hooks/hooks';
+import {decrement, increment} from '../store/feature/counter/counterSlice';
 
 export default function HomeScreen() {
+    const count = useAppSelector(state => state.counter.value);
+    const dispatch = useAppDispatch();
+
   return (
     <View style={styles.container}>
       <Text style={styles.title}>Counter App</Text>
-      <Text style={styles.counter}>0</Text>
+      <Text style={styles.counter}>{count}</Text>
       <View style={styles.buttonContainer}>
-        <AppButton title="UP" onPress={() => console.log('btn up pressed')} />
-        <AppButton
-          title="DOWN"
-          onPress={() => console.log('button down pressed')}
-        />
+        <AppButton title="UP" onPress={() => dispatch(increment())} />
+        <AppButton title="DOWN" onPress={() => dispatch(decrement())} />
       </View>
       <StatusBar style="auto" />
     </View>
